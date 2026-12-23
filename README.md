@@ -32,6 +32,7 @@ The lockscreen below is only added if you don't have one yet.
 
 - **Bar** in separate glass pieces. Every workspace shows the icons of its open apps. Hover the temperature for CPU, power profile, memory and disk.
 - **Music piece** with sound bars. It opens into the song title and controls while something is playing.
+- **Brightness, stay awake and night light** slide out when you hover the gear.
 - **Power menu** with moving icons. Actions wait a moment before they run, so Esc can still cancel.
 - **Matching colours** in windows, notifications, launcher, terminal, btop, cava, GTK and Qt apps, folders and cursor.
 - **Light on the graphics card:** a still wallpaper, and the power menu only runs while it is open.
@@ -41,8 +42,8 @@ The lockscreen below is only added if you don't have one yet.
 You need Arch Linux, or a distribution based on it, with Hyprland 0.57 or newer. The installer updates your system and installs what is missing from the official repositories. Nothing comes from the AUR.
 
 ```sh
-git clone https://github.com/pixel-Neko/aesthetic-monochrome-sakura.git
-cd aesthetic-monochrome-sakura
+git clone https://github.com/pixel-Neko/Monochrome-sakura-overhaul-Hyprland.git
+cd Monochrome-sakura-overhaul-Hyprland
 ./install.sh
 ```
 
@@ -86,6 +87,7 @@ This moves the theme's files out and your old files back in. The packages stay i
 
 - **Screens, keyboard, extra keybinds:** `~/.config/hypr/local.lua`. It is read last, and updates never touch it.
 - **Colours:** `~/.config/sakura/colors.css` for the bar, notifications and power menu, `~/.config/sakura/hypr-colors.lua` for window borders.
+- **Scroll speed on the bar:** `speed` and `accel` at the top of `~/.config/hypr/scripts/BarScroll.sh`, for volume and brightness.
 - **Weather:** the bar finds your city from your IP address through online services. To set it yourself, add `hl.env("WEATHER_PLACE", "Lisbon")` to `local.lua`. To turn it off, remove `"custom/weather"` from `"group/now"` in `~/.config/waybar/configs/Aesthetic Monochrome Sakura`.
 - **Video wallpapers** work too if you install `mpvpaper` from the AUR.
 
