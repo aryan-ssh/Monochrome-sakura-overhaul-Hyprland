@@ -1,0 +1,14 @@
+@import 'colors.css';
+
+/* Blue colours for libadwaita apps */
+:root {
+    --accent-color: #a3a5c2; --accent-bg-color: #6a6983; --accent-fg-color: #ffffff;
+    --window-bg-color: #232327; --window-fg-color: #e9eaf7;
+    --view-bg-color: #1a1a1d; --view-fg-color: #e9eaf7;
+    --headerbar-bg-color: #303035; --headerbar-fg-color: #e9eaf7; --headerbar-backdrop-color: #232327;
+    --sidebar-bg-color: #303035; --sidebar-fg-color: #e9eaf7; --sidebar-backdrop-color: #292a2e;
+    --secondary-sidebar-bg-color: #292a2e; --secondary-sidebar-fg-color: #e9eaf7;
+    --card-bg-color: rgba(147, 148, 184, 0.07); --card-fg-color: #e9eaf7;
+    --popover-bg-color: #303035; --popover-fg-color: #e9eaf7;
+    --dialog-bg-color: #303035; --dialog-fg-color: #e9eaf7;
+}

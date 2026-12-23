@@ -1,0 +1,125 @@
+// Left: workspaces with the apps open in them. Centre: time. Right: the few things worth a glance.
+{
+"layer": "top",
+"position": "top",
+"exclusive": true,
+"height": 40,
+"margin-top": 4, "margin-left": 4, "margin-right": 4, "margin-bottom": 0,
+"spacing": 0,
+"fixed-center": true,
+"ipc": true,
+
+"modules-left": ["hyprland/workspaces#apps", "hyprland/submap", "group/media", "custom/title"],
+"modules-center": ["group/now"],
+"modules-right": ["group/performance", "tray", "group/levels", "group/controls"],
+
+// a quiet line when silent; opens into title and controls while music plays
+"group/media":     { "orientation": "inherit", "modules": ["custom/cava", "custom/track", "custom/prev", "custom/play", "custom/next"] },
+"custom/track": { "exec": "$HOME/.config/hypr/UserScripts/MediaBar.sh follow", "return-type": "json", "max-length": 26, "on-click": "$HOME/.config/hypr/UserScripts/MediaBar.sh do play-pause" },
+"custom/prev":  { "exec": "$HOME/.config/hypr/UserScripts/MediaBar.sh icon prev", "interval": "once", "signal": 9, "tooltip": false, "on-click": "$HOME/.config/hypr/UserScripts/MediaBar.sh do previous" },
+"custom/play":  { "exec": "$HOME/.config/hypr/UserScripts/MediaBar.sh icon play", "interval": "once", "signal": 9, "tooltip": false, "on-click": "$HOME/.config/hypr/UserScripts/MediaBar.sh do play-pause" },
+"custom/next":  { "exec": "$HOME/.config/hypr/UserScripts/MediaBar.sh icon next", "interval": "once", "signal": 9, "tooltip": false, "on-click": "$HOME/.config/hypr/UserScripts/MediaBar.sh do next" },
+// hover the temperature: CPU, power profile, memory and disk slide out (as in the original bar)
+"group/performance": {
+	"orientation": "inherit",
+	"drawer": { "transition-duration": 250, "children-class": "perf", "transition-left-to-right": false },
+	"modules": ["temperature", "cpu", "power-profiles-daemon", "memory", "disk"]
+},
+"temperature": { "interval": 5, @TEMPERATURE@, "critical-threshold": 82,
+	"format": "󰈸  {temperatureC}°C", "format-critical": "󰈸  {temperatureC}°C", "tooltip-format": "CPU temperature\nHover for CPU, power profile, memory and disk", "on-click": "kitty -e btop" },
+"cpu": { "interval": 2, "format": "󰍛  {usage}%", "states": { "warning": 75, "critical": 92 }, "on-click": "kitty -e btop" },
+"memory": { "interval": 5, "format": "󰘚  {used:0.1f}G", "states": { "warning": 75, "critical": 90 }, "tooltip-format": "{used:0.1f} of {total:0.1f} GB used", "on-click": "kitty -e btop" },
+"disk": { "interval": 30, "path": "/", "format": "󰋊  {percentage_used}%", "tooltip-format": "{used} of {total} used on {path}" },
+"custom/title": { "exec": "trap '' USR1; exec $HOME/.config/hypr/UserScripts/WindowTitle.py", "return-type": "json" },
+"group/now":       { "orientation": "inherit", "modules": ["clock#work", "custom/weather"] },
+"group/levels":    { "orientation": "inherit", "modules": ["pulseaudio#work", "battery#work"] },
+"group/controls":  { "orientation": "inherit", "modules": ["group/more", "custom/bell", "custom/power"] },
+
+"custom/cava": { "exec": "$HOME/.config/hypr/UserScripts/WaybarCavaSakura.sh", "return-type": "json", "format": "{}", "tooltip": false, "on-click": "$HOME/.config/hypr/UserScripts/MediaBar.sh do play-pause" },
+
+// Everything you only check now and then: click the sliders icon to open, again to close.
+"group/more": {
+	"orientation": "inherit",
+	"drawer": { "transition-duration": 150, "transition-left-to-right": false, "click-to-reveal": true, "children-class": "more" },
+	"modules": ["custom/more", "backlight#work", "idle_inhibitor", "custom/nightlight#work"]
+},
+"custom/more": { "format": "󰒓", "tooltip-format": "Brightness, stay awake, night light" },
+
+"hyprland/workspaces#apps": {
+	"format": "{name} {windows}",
+	"all-outputs": true,
+	"show-special": true,
+	"special-visible-only": true,
+	"on-click": "activate",
+	"on-scroll-up": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e-1\" })'",
+	"on-scroll-down": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e+1\" })'",
+	"persistent-workspaces": { "*": 5 },
+	"workspace-taskbar": {
+		"enable": true,
+		"update-active-window": true,
+		"format": "{icon}",
+		"icon-size": 22,
+		"max-icons": 5,
+		"icon-theme": ["Papirus-Dark", "Papirus", "hicolor"]
+	}
+},
+"clock#work": {
+	"interval": 1,
+	"format": "<b>{0:%H:%M}</b>   {0:%a %d %b}",
+	"format-alt": "{:%Y-%m-%d  %H:%M:%S  week %V}",
+	"tooltip-format": "<tt>{calendar}</tt>",
+	"calendar": {
+		"mode": "month", "on-scroll": 1, "weeks-pos": "left",
+		"format": {
+			"months": "<b>{}</b>", "days": "{}", "weeks": "<span color='#6c6c7a'>{:%V}</span>",
+			"weekdays": "<span color='#a0a1b0'>{}</span>", "today": "<span color='#151517' background='#8b8dad'><b>{}</b></span>"
+		}
+	},
+	"actions": { "on-scroll-up": "shift_up", "on-scroll-down": "shift_down", "on-click-right": "mode" }
+},
+
+"pulseaudio#work": { "format": "{icon}  {volume}%", "format-bluetooth": "󰂰  {volume}%", "format-muted": "󰖁", "format-icons": { "default": ["󰕿", "󰖀", "󰕾"], "headphone": "󰋋", "headset": "󰋋" }, "scroll-step": 5,
+	"on-click": "$HOME/.config/hypr/scripts/Volume.sh --toggle", "on-click-right": "pavucontrol -t 3", "on-click-middle": "$HOME/.config/hypr/scripts/Volume.sh --toggle-mic",
+	"on-scroll-up": "$HOME/.config/hypr/scripts/Volume.sh --inc", "on-scroll-down": "$HOME/.config/hypr/scripts/Volume.sh --dec", "tooltip-format": "{desc}\nClick mute, middle mic, right mixer" },
+"backlight#work": { "format": "󰃠  {percent}%", "on-scroll-up": "$HOME/.config/hypr/scripts/Brightness.sh --inc", "on-scroll-down": "$HOME/.config/hypr/scripts/Brightness.sh --dec", "tooltip": false },
+"battery#work": { "interval": 20, "states": { "warning": 25, "critical": 12 }, "format": "{icon}  {capacity}%", "format-charging": "󰂄  {capacity}%", "format-plugged": "󰚥  {capacity}%", "format-full": "󰚥  {capacity}%", "format-icons": ["󰁺", "󰁼", "󰁾", "󰂀", "󰁹"],
+	"tooltip-format": "{timeTo}\n{power:.1f} W, health {health}%" },
+"custom/nightlight#work": {
+	"return-type": "json", "interval": "once", "signal": 10,   // told when it changes, instead of asking every 3 s
+	"exec": "$HOME/.config/hypr/scripts/Hyprsunset.sh status | jq -c '{text: \"x\", alt: .class, class: .class, tooltip: .tooltip}'",
+	"format": "{icon}", "format-icons": { "on": "󰖔", "off": "󰖙", "default": "󰖙" },
+	"on-click": "$HOME/.config/hypr/scripts/Hyprsunset.sh toggle; pkill -RTMIN+10 -x waybar"
+},
+"idle_inhibitor": { "format": "{icon}", "format-icons": { "activated": "󰅶", "deactivated": "󰾪" }, "tooltip-format-activated": "Staying awake", "tooltip-format-deactivated": "Sleeps when idle" },
+"custom/bell": {
+	"format": "{icon}", "return-type": "json", "escape": true, "exec-if": "command -v swaync-client", "exec": "swaync-client -swb",
+	"format-icons": { "notification": "󰂚", "none": "󰂚", "dnd-notification": "󰂛", "dnd-none": "󰂛", "inhibited-notification": "󰂚", "inhibited-none": "󰂚", "dnd-inhibited-notification": "󰂛", "dnd-inhibited-none": "󰂛" },
+	"on-click": "sleep 0.1 && swaync-client -t -sw", "on-click-right": "swaync-client -d -sw", "tooltip-format": "Click panel, right-click do not disturb"
+},
+"custom/power": { "format": "󰐥", "on-click": "$HOME/.config/hypr/scripts/Wlogout.sh", "tooltip-format": "Power menu" },
+"tray": { "icon-size": 20, "spacing": 12 },
+"power-profiles-daemon": {
+  "format": "{icon} ",
+  "tooltip-format": "Power profile: {profile}\nDriver: {driver}",
+  "tooltip": true,
+  "format-icons": {
+    "default": "",
+    "performance": "",
+    "balanced": "",
+    "power-saver": ""
+  }
+},
+"hyprland/submap": {
+	"format": "<span style=\"italic\">  {}</span>", // Icon: expand-arrows-alt
+	"tooltip": false,
+},
+"custom/weather": {
+	"format": "{}",
+	"format-alt": "{alt}: {}",
+	"format-alt-click": "click",
+	"interval": 3600,
+	"return-type": "json",
+	"exec": "$HOME/.config/hypr/UserScripts/WeatherWrap.sh",
+	"tooltip": true,
+}
+}

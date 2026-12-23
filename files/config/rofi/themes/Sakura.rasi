@@ -1,0 +1,71 @@
+/* Plain list. One search covers open windows and apps, windows first. */
+configuration {
+    modi:                "combi,drun,run,filebrowser,window";
+    combi-modi:          "window,drun";
+    show-icons:          true;
+    icon-theme:          "Papirus-Dark";
+    display-combi:       "all";
+    display-drun:        "app";
+    display-run:         "run";
+    display-filebrowser: "files";
+    display-window:      "open";
+    drun-display-format: "{name}[ <span size='small' alpha='55%'>{generic}</span>]";
+    window-format:       "{c}  {t}";
+    combi-display-format: "{text} <span size='small' alpha='45%'>{mode}</span>";
+    matching:            "fuzzy";
+    sort:                true;
+    sorting-method:      "fzf";
+    hover-select:        true;
+    me-select-entry:     "MouseSecondary";
+    me-accept-entry:     "MousePrimary";
+}
+* {
+    bg:         #13131899;
+    raised:     #8b8dad38;
+    line:       #bdbece26;
+    faint:      #7b7b8a;
+    dim:        #a0a1b0;
+    fg:         #d6d7e2;
+    accent:     #a3a5c2;
+    /* names the bundled menus refer to */
+    background: @bg;
+    background-alt: @raised;
+    foreground: @fg;
+    selected:   @raised;
+    active:     @accent;
+    urgent:     #d9a55b;
+    border-color: @line;
+    background-color: transparent;
+    text-color: @fg;
+    font: "Adwaita Sans 12";
+}
+window {
+    location: center; anchor: center; width: 680px;
+    border: 1px; border-color: @line; border-radius: 12px;
+    background-color: @bg;
+}
+mainbox { spacing: 0px; padding: 0px; children: [ "inputbar", "message", "listview", "mode-switcher" ]; }
+inputbar {
+    spacing: 12px; padding: 16px 18px;
+    border: 0px 0px 1px 0px; border-color: @line;
+    children: [ "prompt", "entry", "num-filtered-rows" ];
+}
+prompt { text-color: @accent; vertical-align: 0.5; }
+entry { text-color: @fg; placeholder: "Search"; placeholder-color: @faint; vertical-align: 0.5; }
+num-filtered-rows { expand: false; text-color: @faint; vertical-align: 0.5; }
+listview { columns: 1; lines: 9; cycle: true; dynamic: true; scrollbar: false; layout: vertical; fixed-height: false; spacing: 2px; padding: 8px; }
+scrollbar { handle-width: 3px; handle-color: @faint; background-color: transparent; }
+element { spacing: 14px; padding: 8px 10px; border-radius: 6px; border: 0px 0px 0px 3px; border-color: transparent; }
+element normal.normal, element alternate.normal { text-color: @fg; }
+element normal.active, element alternate.active { text-color: @accent; }
+element normal.urgent, element alternate.urgent { text-color: @urgent; }
+element selected.normal, element selected.active, element selected.urgent { background-color: @raised; text-color: @fg; }
+element selected.normal, element selected.active, element selected.urgent { border-color: #8b8dad; }
+element-icon { size: 28px; background-color: transparent; }
+element-text { background-color: transparent; text-color: inherit; highlight: bold #bdbece; vertical-align: 0.5; }
+mode-switcher { border: 1px 0px 0px 0px; border-color: @line; }
+button { padding: 9px; text-color: @faint; }
+button selected { text-color: @fg; background-color: @raised; }
+message { border: 0px 0px 1px 0px; border-color: @line; }
+textbox { padding: 10px 18px; text-color: @dim; markup: true; }
+error-message { padding: 12px; background-color: @bg; }

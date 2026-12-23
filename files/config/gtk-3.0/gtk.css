@@ -1,0 +1,38 @@
+@import 'colors.css';
+
+/* NM-Applet Wi-Fi menu */
+
+menu,
+menu.background,
+.menu,
+.menu.background {
+    background-color: rgba(26, 26, 29, 0.94);
+    background-image: none;
+    background-clip: padding-box;
+    border: 1px solid rgba(147, 148, 184, 0.26);
+    border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+}
+
+menu > menuitem,
+menu.background > menuitem {
+    background-color: transparent;
+    background-image: none;
+    border-radius: 8px;
+}
+
+menu > menuitem:hover,
+menu > menuitem:selected,
+menu.background > menuitem:hover,
+menu.background > menuitem:selected {
+    background-color: rgba(147, 148, 184, 0.20);
+    background-image: none;
+}
+
+menu separator {
+    background-color: rgba(255, 255, 255, 0.12);
+}
+
+menu label {
+    color: rgba(255, 255, 255, 0.95);
+}

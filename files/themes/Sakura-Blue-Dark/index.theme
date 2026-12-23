@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=X-GNOME-Metatheme
+Name=Sakura-Blue-Dark
+Comment=Flat-Remix-GTK recoloured to match the Sakura desktop (GPL-3.0)
+Encoding=UTF-8
+
+[X-GNOME-Metatheme]
+GtkTheme=Sakura-Blue-Dark
+IconTheme=Papirus-Sakura-Blue
+CursorTheme=Bibata-Modern-Ice

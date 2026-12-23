@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.png binary
+*.svg text
+# themes and scripts, not a CSS or HTML project
+files/themes/** linguist-vendored
+files/icons/** linguist-vendored

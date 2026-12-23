@@ -1,0 +1,54 @@
+@import '../../.config/sakura/colors.css';
+
+* { font-family: "Adwaita Sans", "FantasqueSansM Nerd Font Propo", sans-serif; font-size: 14px; outline: none; text-shadow: none; box-shadow: none; border-radius: 0; background-image: none; }
+.blank-window, .floating-notifications, .control-center-list, .notification-row, .notification-background, .notification-group,
+.notification-row:hover, .notification-row:focus, .notification-group:hover, .notification-group:focus { background: transparent; }
+
+/* Blur must be asked for on the window itself: on a card GTK drops it silently, and Hyprland then skips its own rule too.
+   Hyprland keeps it to the cards (ignore_alpha in hyprland.lua). */
+.blank-window, .floating-notifications { backdrop-filter: blur(24px); }
+
+.notification { background: rgba(19,19,24,0.80); border: 1px solid rgba(189,190,206,0.16); border-radius: 10px; padding: 0; margin: 4px 6px; }
+.notification.critical { border-color: @crit; }
+.notification-content { padding: 12px 14px; }
+.notification-default-action, .notification-action { background: transparent; border: none; color: @fg; }
+.notification-default-action:hover { background: rgba(255,255,255,0.09); border-radius: 7px; }
+.notification-action { background: rgba(255,255,255,0.09); border-radius: 6px; margin: 0 6px 6px; padding: 7px; }
+.notification-action:hover { background: rgba(255,255,255,0.18); }
+.summary { font-weight: bold; color: @fg; }
+.body { color: rgba(214,215,226,0.86); }
+.time { color: @faint; font-size: 12px; margin-right: 26px; }
+.image { margin-right: 8px; }
+.close-button { background: transparent; color: @faint; min-width: 20px; min-height: 20px; padding: 0; margin: 6px; border: none; }
+.close-button:hover { background: rgba(255,255,255,0.09); color: @fg; }
+
+progressbar trough { background: rgba(255,255,255,0.18); min-height: 4px; border: none; }
+progressbar progress { background: @glow; min-height: 4px; border: none; }
+.inline-reply-entry { background: rgba(255,255,255,0.09); color: @fg; border: 1px solid @line; }
+.inline-reply-button { background: rgba(255,255,255,0.09); color: @fg; border: 1px solid @line; margin-left: 4px; }
+
+.control-center { background: rgba(19,19,24,0.76); border: 1px solid rgba(189,190,206,0.16); border-radius: 12px; padding: 12px; color: @fg; }
+.control-center .notification { background: rgba(255,255,255,0.07); margin: 2px 0; }
+.control-center-list-placeholder { color: @faint; }
+.notification-group-headers, .notification-group-buttons { color: @dim; margin: 4px; }
+
+.widget-title { color: @dim; margin: 6px 4px 2px; }
+.widget-title > button, .widget-buttons-grid > flowbox > flowboxchild > button { background: rgba(255,255,255,0.09); color: @fg; border: none; border-radius: 6px; padding: 8px 12px; }
+.widget-title > button:hover, .widget-buttons-grid > flowbox > flowboxchild > button:hover { background: rgba(255,255,255,0.18); }
+.widget-dnd { color: @fg; margin: 2px 4px; padding: 4px 0; }
+.widget-dnd > switch { background: rgba(255,255,255,0.18); border: none; border-radius: 9px; }
+.widget-dnd > switch:checked { background: @accent; }
+.widget-dnd > switch slider { background: @fg; border: none; border-radius: 9px; min-width: 16px; min-height: 16px; margin: 1px; }
+.widget-buttons-grid { margin: 2px 0; padding: 0; }
+.widget-buttons-grid > flowbox > flowboxchild > button > label { font-size: 17px; }
+.widget-mpris { margin: 2px 0; padding: 0; }
+.widget-mpris-player { background: rgba(255,255,255,0.09); border-radius: 8px; padding: 12px; margin: 0; }
+.widget-mpris-title { font-weight: bold; color: @fg; }
+.widget-mpris-subtitle { color: @dim; }
+.widget-mpris button { background: transparent; color: @fg; border: none; }
+.widget-mpris button:hover { background: rgba(255,255,255,0.18); }
+.widget-volume, .widget-backlight { color: @dim; margin: 0 4px; padding: 4px 0; }
+scale { margin: 0 8px; }
+scale trough { background: rgba(255,255,255,0.18); min-height: 4px; border: none; }
+scale trough highlight { background: @glow; min-height: 4px; border: none; }
+scale slider { background: @fg; border: none; border-radius: 6px; min-width: 12px; min-height: 12px; margin: -4px; }

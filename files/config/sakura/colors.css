@@ -1,0 +1,12 @@
+/* Blue palette, shared by waybar, swaync and wlogout. accent is the slate blue of the original window borders;
+   glow is its lighter shade from the same palette, for text and icons. */
+@define-color bg      #151517;
+@define-color raised  #1f1f24;
+@define-color line    #33333b;
+@define-color faint   #6c6c7a;
+@define-color dim     #a0a1b0;
+@define-color fg      #d6d7e2;
+@define-color accent  #6a6983;
+@define-color glow    #8b8dad;
+@define-color warn    #d9a55b;
+@define-color crit    #e5534b;
