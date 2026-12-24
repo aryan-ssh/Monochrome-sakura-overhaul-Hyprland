@@ -42,7 +42,7 @@ The lockscreen below is only added if you don't have one yet.
 You need Arch Linux, or a distribution based on it, with Hyprland 0.57 or newer. The installer updates your system and installs what is missing from the official repositories. Nothing comes from the AUR.
 
 ```sh
-git clone https://github.com/pixel-Neko/Monochrome-sakura-overhaul-Hyprland.git
+git clone https://github.com/aryan-ssh/Monochrome-sakura-overhaul-Hyprland.git
 cd Monochrome-sakura-overhaul-Hyprland
 ./install.sh
 ```
